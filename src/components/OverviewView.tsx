@@ -850,6 +850,94 @@ export default function OverviewView({
         </div>
       </section>
 
+      {/* Garagewale Doorstep Pickup & Periodic Service Packages */}
+      <section className="space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p
+              className="text-xs font-semibold uppercase tracking-wider"
+              style={{ color: 'var(--tb-accent)' }}
+            >
+              Doorstep &amp; Periodic Packages
+            </p>
+            <h3 className="text-lg font-display font-bold tracking-tight mt-0.5">
+              Garagewale Valet Pickup &amp; Comprehensive Bundles
+            </h3>
+            <p className="text-xs mt-0.5" style={{ color: 'var(--tb-text-muted)' }}>
+              Complimentary home pickup &amp; drop with live status updates and cashless insurance approvals
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('bays-appointments')}
+            className="text-xs font-semibold hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0"
+            style={{ color: 'var(--tb-accent)' }}
+          >
+            Book Valet Drop-off
+            <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            {
+              title: 'Doorstep Valet Pickup & Drop',
+              price: 'Free with Service',
+              desc: 'Professional chauffeur picks up your vehicle from your doorstep, inspects walkaround, and delivers back sanitized.',
+              action: 'Book Valet',
+            },
+            {
+              title: 'Standard Periodic Service',
+              price: 'From ₹2,999',
+              desc: 'Engine oil replacement, oil filter, air filter cleaning, fluid top-up, and 30-point safety check.',
+              action: 'Select Package',
+            },
+            {
+              title: 'Comprehensive Major Service',
+              price: 'From ₹4,999',
+              desc: 'Full synthetic oil, all filters, AC disinfection, brake servicing, coolant flush, and wheel alignment.',
+              action: 'Select Package',
+            },
+            {
+              title: '24/7 SOS Roadside Assistance',
+              price: '₹999 / Callout',
+              desc: 'Emergency battery jumpstart, flat tyre replacement, minor mechanical fix, and towing support across the city.',
+              action: 'Dispatch SOS',
+            },
+          ].map((pkg) => (
+            <div
+              key={pkg.title}
+              className="tb-surface rounded-xl p-5 flex flex-col justify-between gap-4"
+            >
+              <div className="space-y-2">
+                <span
+                  className="text-xs font-mono font-semibold"
+                  style={{ color: 'var(--tb-accent)' }}
+                >
+                  {pkg.price}
+                </span>
+                <h4 className="text-base font-display font-semibold">
+                  {pkg.title}
+                </h4>
+                <p
+                  className="text-xs leading-relaxed"
+                  style={{ color: 'var(--tb-text-secondary)' }}
+                >
+                  {pkg.desc}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('bays-appointments')}
+                className="tb-btn-secondary w-full py-2 rounded-lg text-xs font-semibold"
+              >
+                {pkg.action}
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* 6. Navy Workshop Readiness Strip + 7-Stage Pipeline & Weekly Revenue Chart */}
       <section className="space-y-6">
         <div className="tb-navy-panel rounded-xl px-6 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4 items-center">

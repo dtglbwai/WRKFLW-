@@ -10,13 +10,13 @@ import {
   GitBranch,
   PanelLeftClose,
   PanelLeftOpen,
-  Wrench,
   Building2,
   ShieldCheck,
   X,
 } from 'lucide-react';
 import { ActiveView } from '../types';
 import { useSaas } from '../context/SaasContext';
+import LogoMark from './LogoMark';
 
 interface SidebarNavProps {
   activeView: ActiveView;
@@ -108,20 +108,7 @@ export default function SidebarNav({
             className="flex items-center gap-3 min-w-0 text-left rounded-md focus-visible:outline-none focus-visible:ring-2"
             title="WRKFLW Car Service & Workshop Operations"
           >
-            <span
-              className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-              style={{
-                backgroundColor: 'var(--tb-primary-btn)',
-                color: 'var(--tb-primary-btn-text)',
-              }}
-            >
-              <Wrench className="w-[18px] h-[18px]" strokeWidth={1.75} />
-            </span>
-            {!isCollapsed && (
-              <span className="font-display font-extrabold text-base tracking-tight whitespace-nowrap truncate">
-                WRKFLW
-              </span>
-            )}
+            <LogoMark size={32} showText={!isCollapsed} />
           </button>
 
           <button
